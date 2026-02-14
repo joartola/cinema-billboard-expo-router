@@ -1,24 +1,22 @@
 import { Stack } from "expo-router";
+import DataProvider from "../context/DataContext";
 
 export default function RootLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: "#f4511e",
-        },
-        headerTintColor: "#fff",
-        headerTitleStyle: {
-          fontWeight: "bold",
-        },
-      }}
-    >
-      <Stack.Screen
-        name="index"
-        options={{
-          title: "Cinema Billboard",
-        }}
-      />
-    </Stack>
+    <DataProvider>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="movie/[id]" />
+        <Stack.Screen
+          name="Modal"
+          options={{
+            presentation: "modal",
+            title: "Add New Movie",
+            headerStyle: { backgroundColor: "blue" },
+            headerTintColor: "white",
+          }}
+        />
+      </Stack>
+    </DataProvider>
   );
 }
